@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/* ============================================================
+   TRINITY BUILD-A-QUOTE — THEME
+   Matches Trinity ROI Calculator (charcoal + gold)
+   ============================================================ */
+
+:root {
+  /* Backgrounds */
+  --bg: #2D2D2D;
+  --bg-elevated: #3A3A3A;
+  --bg-sunken: #252525;
+  --bg-deep: #1A1A1A;
+
+  /* Borders */
+  --border: #4A4A4A;
+  --border-subtle: #3A3A3A;
+
+  /* Gold scale */
+  --gold: #D4A843;
+  --gold-light: #E8C66A;
+  --gold-dark: #C49A3A;
+  --gold-glow: rgba(212, 168, 67, 0.12);
+  --gold-glow-strong: rgba(212, 168, 67, 0.25);
+
+  /* Semantic */
+  --blue: #42A5F5;
+  --blue-light: #64B5F6;
+  --green: #4CAF50;
+  --orange: #FFA726;
+  --red: #EF5350;
+  --purple: #AB47BC;
+
+  /* Text */
+  --text-bright: #FFFFFF;
+  --text: #E8E8E8;
+  --text-dim: #AAAAAA;
+  --text-muted: #888888;
+
+  /* Radius */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+
+  /* Shadow */
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-bg-deep: var(--bg-deep);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-trinity-blue: var(--blue);
+  --color-trinity-green: var(--green);
+  --color-trinity-orange: var(--orange);
+  --color-trinity-red: var(--red);
+  --color-trinity-purple: var(--purple);
+  --color-text: var(--text);
+  --color-text-bright: var(--text-bright);
+  --color-text-dim: var(--text-dim);
+  --color-text-muted: var(--text-muted);
+  --font-sans: var(--font-outfit);
+  --font-mono: var(--font-dm-mono);
+  --radius-trinity: var(--radius);
+  --radius-trinity-sm: var(--radius-sm);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* Gold grid background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(212, 168, 67, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 168, 67, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-bright);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Monospace for numbers */
+.mono {
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Component layer */
+@layer components {
+  .trinity-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: all 0.2s ease;
+  }
+
+  .trinity-card:hover {
+    border-color: var(--gold-dark);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .trinity-card-selected {
+    border-color: var(--gold);
+    background: linear-gradient(var(--gold-glow), var(--gold-glow)), var(--bg-elevated);
+    box-shadow: 0 0 0 1px var(--gold), var(--shadow-lg);
+  }
+
+  .trinity-btn-primary {
+    background: var(--gold);
+    color: var(--bg-deep);
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-outfit), system-ui, sans-serif;
+  }
+
+  .trinity-btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(212, 168, 67, 0.3);
+  }
+
+  .trinity-btn-primary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .trinity-btn-secondary {
+    background: var(--bg-elevated);
+    color: var(--text);
+    font-weight: 500;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    font-family: var(--font-outfit), system-ui, sans-serif;
+  }
+
+  .trinity-btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--text-bright);
+  }
+
+  .trinity-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .trinity-chip-gold {
+    background: var(--gold-glow-strong);
+    color: var(--gold-light);
+    border: 1px solid var(--gold-dark);
+  }
+
+  .trinity-chip-green {
+    background: rgba(76, 175, 80, 0.15);
+    color: var(--green);
+  }
+
+  .trinity-chip-blue {
+    background: rgba(66, 165, 245, 0.15);
+    color: var(--blue);
+  }
+
+  .trinity-input {
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    color: var(--text-bright);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease;
+    width: 100%;
+    font-family: var(--font-outfit), system-ui, sans-serif;
+  }
+
+  .trinity-input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-glow);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-sunken);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-dark);
+}
